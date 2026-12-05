@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ArisanKu</string>
+    <string name="become_admin">Jadi Admin</string>
+    <string name="create_group">Buat Grup Arisan</string>
+    <string name="group_name">Nama Grup</string>
+    <string name="member_name">Nama Anggota</string>
+    <string name="whatsapp_number">Nomor WhatsApp</string>
+    <string name="weekly">Mingguan</string>
+    <string name="monthly">Bulanan</string>
+    <string name="contribution_amount">Nominal Iuran</string>
+    <string name="add_member">Tambah Anggota</string>
+    <string name="draw_winner">Undi Pemenang</string>
+    <string name="all_must_pay">Semua anggota harus lunas dulu</string>
+    <string name="congratulations">Selamat!</string>
+    <string name="winner_is">Pemenang adalah</string>
+    <string name="contact_whatsapp">Hubungi via WhatsApp</string>
+    <string name="watch_ad_admin">Tonton iklan untuk menjadi Admin</string>
+    <string name="watch_ad_draw">Tonton iklan untuk mengundi pemenang</string>
+</resources>
+      
