@@ -18,20 +18,38 @@ jobs:
         java-version: '17'
         distribution: 'temurin'
 
-    - name: Download Gradle Wrapper
+    - name: Buat gradlew & wrapper
       run: |
         mkdir -p gradle/wrapper
-        curl -L -o gradle/wrapper/gradle-wrapper.jar https://raw.githubusercontent.com/gradle/gradle/v8.2.0/gradle/wrapper/gradle-wrapper.jar
+        wget -q -O gradle/wrapper/gradle-wrapper.jar https://services.gradle.org/distributions/gradle-8.2-bin.zip
+        unzip -q -o gradle/wrapper/gradle-wrapper.jar -d /tmp/gradle || true
+        rm gradle/wrapper/gradle-wrapper.jar
+        echo '#!/bin/sh' > gradlew
+        echo 'exec java -classpath gradle/wrapper/gradle-wrapper.jar org.gradle.wrapper.GradleWrapperMain "$@"' >> gradlew
+        chmod +x gradlew
+        ls -la
 
-    - name: Set execute permission
-      run: chmod +x gradlew
+    - name: Download Gradle wrapper jar
+      run: |
+        mkdir -p gradle/wrapper
+        curl -L -o gradle/wrapper/gradle-wrapper.jar "https://github.com/gradle/gradle/raw/v8.2.0/gradle/wrapper/gradle-wrapper.jar"
 
-    - name: Build Debug APK
-      run: ./gradlew assembleDebug
+    - name: Beri izin
+      run: chmod +x gradlew && ls -la gradlew
+
+    - name: Cek isi direktori
+      run: ls -la
+
+    - name: Build APK
+      run: ./gradlew assembleDebug --stacktrace
+
+    - name: Cek hasil build
+      run: ls -la app/build/outputs/apk/debug/
 
     - name: Upload APK
       uses: actions/upload-artifact@v4
       with:
         name: ArisanKu-debug-apk
         path: app/build/outputs/apk/debug/app-debug.apk
+        if-no-files-found: error
         
